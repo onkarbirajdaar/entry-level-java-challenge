@@ -1,3 +1,33 @@
+## Submission Summary
+
+I implemented the 3 required REST endpoints in `EmployeeController`:
+
+- `GET /api/v1/employee` - returns all employees
+- `GET /api/v1/employee/{uuid}` - returns a single employee by UUID
+- `POST /api/v1/employee` - creates a new employee
+
+### What I added
+- A service layer (`EmployeeService`) to keep controller logic clean
+- A request DTO (`CreateEmployeeRequest`) for the create endpoint
+- In-memory employee storage using a `ConcurrentHashMap`
+- Basic validation for required fields and positive values
+- Error handling for invalid input and missing employees
+
+### Verification
+I tested the app locally using:
+- `gradlew.bat clean build`
+- `gradlew.bat :api:bootRun`
+- `curl` and Postman requests
+
+### Notes
+- Employee data is stored in memory only, so it resets when the app restarts.
+- The challenge mentions a secure API, so authentication can be added later if needed.
+
+
+
+
+
+
 # ReliaQuest's Entry-Level Java Challenge
 
 Please keep the following in mind while working on this challenge:
@@ -52,3 +82,5 @@ To format code according to style guidelines, you can run **spotlessApply** task
 
 The spotless plugin will also execute check-and-validation tasks as part of the gradle **build** task.
 `./gradlew build`
+
+
